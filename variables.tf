@@ -5,11 +5,22 @@ Required:
     - virtual_network_id
 Optional:
     - dns_servers
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     virtual_network_id = string
     dns_servers        = optional(list(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
